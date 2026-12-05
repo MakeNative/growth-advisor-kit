@@ -1,6 +1,6 @@
-# growth-advisor
+# Hormozi Agent Kit (unofficial)
 
-A business advisor for [Claude Code](https://claude.com/claude-code), grounded in Alex Hormozi's public teachings: 563 YouTube videos and livestreams and the free Acquisition.com courses, distilled into 661 notes with timestamps. Ask it about offers, pricing, guarantees, lead generation, sales and objections, money models, hiring, compensation or scaling. Every statement links to the original video at the right moment.
+The agent `growth-advisor`: a business advisor for [Claude Code](https://claude.com/claude-code), grounded in Alex Hormozi's public teachings: 563 YouTube videos and livestreams and the free Acquisition.com courses, distilled into 661 notes with timestamps. Ask it about offers, pricing, guarantees, lead generation, sales and objections, money models, hiring, compensation or scaling. Every statement links to the original video at the right moment.
 
 > An open project by [MakeNative](https://makenative.de/?utm_source=hormozi-agent&utm_medium=readme). We help teams work with AI agents.
 >
@@ -17,8 +17,8 @@ A business advisor for [Claude Code](https://claude.com/claude-code), grounded i
 Requirements: Claude Code, Node.js 22 or newer, about 2.5 GB of disk space for the local search models. On macOS, qmd also needs Homebrew SQLite (`brew install sqlite`).
 
 ```sh
-git clone https://github.com/MakeNative/advisor-agent-kit.git
-cd advisor-agent-kit
+git clone https://github.com/MakeNative/hormozi-agent-kit.git
+cd hormozi-agent-kit
 ./setup
 ```
 

@@ -34,7 +34,8 @@ mkdir -p "$DIR/.qmd"
 echo "2/4 Indexing the notes …"
 Q="$DIR/bin/qmd"
 chmod +x "$Q"
-if ! "$Q" collection list 2>/dev/null | grep -q "^notes\b"; then
+if ! "$Q" collection show notes 2>/dev/null | grep -q "$DIR/knowledge/notes"; then
+  "$Q" collection remove notes >/dev/null 2>&1 || true   # e.g. after moving the folder
   "$Q" collection add "$DIR/knowledge/notes" --name notes --mask "**/*.md" >/dev/null
   "$Q" context add qmd://notes "Distilled English notes on Alex Hormozi's public teachings, one per video, livestream or course lesson: key points in own words with timestamps, numbers and rules, at most three short verbatim quotes. The header links to the original source." >/dev/null
 fi
@@ -51,8 +52,10 @@ else
 fi
 
 echo "4/4 Registering the search as MCP server …"
-claude mcp get growth-advisor-knowledge >/dev/null 2>&1 \
-  || claude mcp add --scope user growth-advisor-knowledge -- "$Q" mcp >/dev/null
+if ! claude mcp get growth-advisor-knowledge 2>/dev/null | grep -q "$Q"; then
+  claude mcp remove --scope user growth-advisor-knowledge >/dev/null 2>&1 || true
+  claude mcp add --scope user growth-advisor-knowledge -- "$Q" mcp >/dev/null
+fi
 
 echo "Done. Start a new Claude Code session and ask, for example:"
 echo '  "Use the growth-advisor agent: how should I structure the pricing of my course?"'
