@@ -1,8 +1,8 @@
-# Hormozi Agent Kit (unofficial)
+# Growth Advisor Kit
 
-The agent `growth-advisor`: a business advisor for [Claude Code](https://claude.com/claude-code), grounded in Alex Hormozi's public teachings: 563 YouTube videos and livestreams and the free Acquisition.com courses, distilled into 661 notes with timestamps. Ask it about offers, pricing, guarantees, lead generation, sales and objections, money models, hiring, compensation or scaling. Every statement links to the original video at the right moment.
+The agent `growth-advisor`: an unofficial business advisor for [Claude Code](https://claude.com/claude-code), grounded in Alex Hormozi's public teachings: 563 YouTube videos and livestreams and the free Acquisition.com courses, distilled into 661 notes with timestamps. Ask it about offers, pricing, guarantees, lead generation, sales and objections, money models, hiring, compensation or scaling. Every statement links to the original video at the right moment.
 
-> An open project by [MakeNative](https://makenative.de/?utm_source=hormozi-agent&utm_medium=readme). We help teams work with AI agents.
+> An open project by [MakeNative](https://makenative.de/?utm_source=growth-advisor&utm_medium=readme). We help teams work with AI agents.
 >
 > **Not affiliated with, endorsed by or connected to Alex Hormozi or Acquisition.com.**
 
@@ -17,8 +17,8 @@ The agent `growth-advisor`: a business advisor for [Claude Code](https://claude.
 Requirements: Claude Code, Node.js 22 or newer, about 2.5 GB of disk space for the local search models. On macOS, qmd also needs Homebrew SQLite (`brew install sqlite`).
 
 ```sh
-git clone https://github.com/MakeNative/hormozi-agent-kit.git
-cd hormozi-agent-kit
+git clone https://github.com/MakeNative/growth-advisor-kit.git
+cd growth-advisor-kit
 ./setup
 ```
 
@@ -46,6 +46,6 @@ Ein Berater-Agent für Claude Code nach den öffentlichen Lehren von Alex Hormoz
 
 MakeNative trains development teams to work with AI agents in their own code.
 
-- Website: [makenative.de](https://makenative.de/?utm_source=hormozi-agent&utm_medium=readme)
-- Newsletter with real examples and templates: [KI-Pioniere](https://makenative.de/ki-pioniere-newsletter?utm_source=hormozi-agent&utm_medium=readme)
-- For teams: [request an analysis week](https://makenative.de/termin?utm_source=hormozi-agent&utm_medium=readme)
+- Website: [makenative.de](https://makenative.de/?utm_source=growth-advisor&utm_medium=readme)
+- Newsletter with real examples and templates: [KI-Pioniere](https://makenative.de/ki-pioniere-newsletter?utm_source=growth-advisor&utm_medium=readme)
+- For teams: [request an analysis week](https://makenative.de/termin?utm_source=growth-advisor&utm_medium=readme)
