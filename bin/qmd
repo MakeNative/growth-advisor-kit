@@ -1,0 +1,6 @@
+#!/bin/sh
+# qmd for this kit: program, index, models and config stay inside the kit folder (.qmd/).
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+export XDG_CACHE_HOME="$DIR/.qmd/cache"
+export QMD_CONFIG_DIR="$DIR/.qmd/config"
+exec "$DIR/.qmd/node_modules/.bin/qmd" "$@"

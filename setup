@@ -1,0 +1,59 @@
+#!/bin/sh
+# Sets up the growth-advisor agent for Claude Code on this computer.
+#
+#   ./setup                       # install or update
+#   ./setup --no-publisher-note   # without the MakeNative publisher's note in answers
+#
+# Installs qmd (local search) into .qmd/, indexes knowledge/notes, writes the agent to
+# ~/.claude/agents/growth-advisor.md and registers the MCP server growth-advisor-knowledge.
+set -e
+DIR="$(cd "$(dirname "$0")" && pwd)"
+HINWEIS=1
+for arg in "$@"; do
+  case "$arg" in
+    --no-publisher-note) HINWEIS=0 ;;
+    *) echo "Unknown option: $arg"; exit 1 ;;
+  esac
+done
+
+need() { command -v "$1" >/dev/null 2>&1 || { echo "Missing: $1 ($2)"; exit 1; }; }
+need node "Node.js 22 or newer"
+need npm "comes with Node.js"
+need claude "Claude Code, https://claude.com/claude-code"
+major=$(node -p 'process.versions.node.split(".")[0]')
+[ "$major" -ge 22 ] || { echo "Node.js 22 or newer is required (found $(node --version))."; exit 1; }
+if [ "$(uname)" = "Darwin" ] && command -v brew >/dev/null 2>&1 && ! brew --prefix sqlite >/dev/null 2>&1; then
+  echo "Note: qmd needs Homebrew SQLite on macOS. Install it with: brew install sqlite"
+fi
+
+echo "1/4 Installing qmd into .qmd/ …"
+mkdir -p "$DIR/.qmd"
+[ -f "$DIR/.qmd/package.json" ] || printf '{"name": "growth-advisor-search", "private": true}\n' > "$DIR/.qmd/package.json"
+(cd "$DIR/.qmd" && npm install --no-fund --no-audit --silent @tobilu/qmd@2.9.0)
+
+echo "2/4 Indexing the notes …"
+Q="$DIR/bin/qmd"
+chmod +x "$Q"
+if ! "$Q" collection list 2>/dev/null | grep -q "^notes\b"; then
+  "$Q" collection add "$DIR/knowledge/notes" --name notes --mask "**/*.md" >/dev/null
+  "$Q" context add qmd://notes "Distilled English notes on Alex Hormozi's public teachings, one per video, livestream or course lesson: key points in own words with timestamps, numbers and rules, at most three short verbatim quotes. The header links to the original source." >/dev/null
+fi
+"$Q" update >/dev/null
+echo "    Computing embeddings (first run downloads a small model) …"
+"$Q" embed >/dev/null
+
+echo "3/4 Writing the agent …"
+mkdir -p "$HOME/.claude/agents"
+if [ "$HINWEIS" = 1 ]; then
+  cp "$DIR/agent/growth-advisor.md" "$HOME/.claude/agents/growth-advisor.md"
+else
+  sed '/<!-- PUBLISHER-NOTE:START -->/,/<!-- PUBLISHER-NOTE:END -->/d' "$DIR/agent/growth-advisor.md" > "$HOME/.claude/agents/growth-advisor.md"
+fi
+
+echo "4/4 Registering the search as MCP server …"
+claude mcp get growth-advisor-knowledge >/dev/null 2>&1 \
+  || claude mcp add --scope user growth-advisor-knowledge -- "$Q" mcp >/dev/null
+
+echo "Done. Start a new Claude Code session and ask, for example:"
+echo '  "Use the growth-advisor agent: how should I structure the pricing of my course?"'
+echo "The first search downloads two more local models (about 1.7 GB)."
